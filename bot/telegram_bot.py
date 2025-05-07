@@ -5,6 +5,7 @@ import logging
 import os
 import io
 import base64
+import json
 
 from uuid import uuid4
 from telegram import BotCommandScopeAllGroupChats, Update, constants
@@ -23,6 +24,7 @@ from utils import is_group_chat, get_thread_id, message_text, wrap_with_indicato
     cleanup_intermediate_files
 from openai_helper import OpenAIHelper, localized_text
 from usage_tracker import UsageTracker
+from mcp_manager import MCPServerManager
 
 
 class ChatGPTTelegramBot:
@@ -39,12 +41,26 @@ class ChatGPTTelegramBot:
         self.config = config
         self.openai = openai
         bot_language = self.config['bot_language']
+        
+        # Initialize MCP server manager if enabled
+        self.mcp_enabled = self.config.get('enable_mcp', False)
+        if self.mcp_enabled:
+            self.mcp_manager = MCPServerManager(self.config.get('mcp_config_path', 'servers_config.json'))
+        
         self.commands = [
             BotCommand(command='help', description=localized_text('help_description', bot_language)),
             BotCommand(command='reset', description=localized_text('reset_description', bot_language)),
             BotCommand(command='stats', description=localized_text('stats_description', bot_language)),
             BotCommand(command='resend', description=localized_text('resend_description', bot_language))
         ]
+        
+        # Add MCP commands if enabled
+        if self.mcp_enabled:
+            self.commands.extend([
+                BotCommand(command='mcp_tools', description=localized_text('mcp_tools_description', bot_language)),
+                BotCommand(command='mcp_execute', description=localized_text('mcp_execute_description', bot_language))
+            ])
+
         # If imaging is enabled, add the "image" command to the list
         if self.config.get('enable_image_generation', False):
             self.commands.append(BotCommand(command='image', description=localized_text('image_description', bot_language)))
@@ -629,6 +645,34 @@ class ChatGPTTelegramBot:
                     return
 
         try:
+            # Check if MCP is enabled and analyze the query for potential tools
+            if self.mcp_enabled:
+                suggested_tools = await self.mcp_manager.analyze_query(prompt)
+                if suggested_tools:
+                    # Try to execute the most relevant tool
+                    tool_result = await self.mcp_manager.execute_suggested_tool(suggested_tools[0], prompt)
+                    
+                    # Format the result
+                    if isinstance(tool_result, (dict, list)):
+                        result_str = json.dumps(tool_result, indent=2)
+                    else:
+                        result_str = str(tool_result)
+
+                    # Format and split the result
+                    formatted_result = f"Here's what I found:\n```json\n{result_str}\n```"
+                    chunks = split_into_chunks(formatted_result)
+
+                    # Send the tool result chunks
+                    for index, chunk in enumerate(chunks):
+                        await update.effective_message.reply_text(
+                            message_thread_id=get_thread_id(update),
+                            reply_to_message_id=get_reply_to_message_id(self.config, update) if index == 0 else None,
+                            text=chunk,
+                            parse_mode=constants.ParseMode.MARKDOWN
+                        )
+                    return
+
+            # If no relevant tools found or MCP not enabled, proceed with normal chat
             if self.config['stream']:
                 await update.effective_message.reply_chat_action(
                     action=constants.ChatAction.TYPING,
@@ -975,10 +1019,124 @@ class ChatGPTTelegramBot:
 
     async def post_init(self, application: Application) -> None:
         """
-        Post initialization hook for the bot.
+        Post initialization handler for the bot.
         """
         await application.bot.set_my_commands(self.group_commands, scope=BotCommandScopeAllGroupChats())
         await application.bot.set_my_commands(self.commands)
+        
+        # Initialize MCP servers if enabled
+        if self.mcp_enabled:
+            try:
+                await self.mcp_manager.initialize_all()
+                logging.info("MCP servers initialized successfully")
+            except Exception as e:
+                logging.error(f"Failed to initialize MCP servers: {e}")
+                self.mcp_enabled = False
+
+    async def mcp_tools(self, update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
+        """
+        Lists all available MCP tools from all servers.
+        """
+        if not self.mcp_enabled:
+            await update.message.reply_text(
+                "MCP support is not enabled in this bot.",
+                parse_mode=constants.ParseMode.MARKDOWN
+            )
+            return
+
+        try:
+            all_tools = await self.mcp_manager.list_all_tools()
+            if not all_tools:
+                await update.message.reply_text(
+                    "No MCP tools available.",
+                    parse_mode=constants.ParseMode.MARKDOWN
+                )
+                return
+
+            response = "*Available MCP Tools:*\n\n"
+            for server_name, tools in all_tools.items():
+                response += f"*Server: {server_name}*\n"
+                for tool in tools:
+                    response += f"• {tool['name']}: {tool['description']}\n"
+                    if 'input_schema' in tool and 'properties' in tool['input_schema']:
+                        response += "  Arguments:\n"
+                        for arg_name, arg_info in tool['input_schema']['properties'].items():
+                            required = " (required)" if arg_name in tool['input_schema'].get('required', []) else ""
+                            response += f"  - {arg_name}: {arg_info.get('description', 'No description')}{required}\n"
+                response += "\n"
+
+            await update.message.reply_text(
+                response,
+                parse_mode=constants.ParseMode.MARKDOWN
+            )
+        except Exception as e:
+            logging.error(f"Error listing MCP tools: {e}")
+            await update.message.reply_text(
+                "An error occurred while listing MCP tools.",
+                parse_mode=constants.ParseMode.MARKDOWN
+            )
+
+    async def mcp_execute(self, update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
+        """
+        Executes an MCP tool with the given arguments.
+        Usage: /mcp_execute <server_name> <tool_name> <json_arguments>
+        """
+        if not self.mcp_enabled:
+            await update.message.reply_text(
+                "MCP support is not enabled in this bot.",
+                parse_mode=constants.ParseMode.MARKDOWN
+            )
+            return
+
+        try:
+            args = context.args
+            if len(args) < 3:
+                await update.message.reply_text(
+                    "Usage: /mcp_execute <server_name> <tool_name> <json_arguments>\n"
+                    "Example: /mcp_execute sqlite query '{\"sql\": \"SELECT * FROM users\"}'",
+                    parse_mode=constants.ParseMode.MARKDOWN
+                )
+                return
+
+            server_name = args[0]
+            tool_name = args[1]
+            json_args = ' '.join(args[2:])
+
+            try:
+                import json
+                arguments = json.loads(json_args)
+            except json.JSONDecodeError:
+                await update.message.reply_text(
+                    "Invalid JSON arguments. Please provide valid JSON.",
+                    parse_mode=constants.ParseMode.MARKDOWN
+                )
+                return
+
+            result = await self.mcp_manager.execute_tool_on_server(
+                server_name,
+                tool_name,
+                arguments
+            )
+
+            # Format the result for display
+            if isinstance(result, (dict, list)):
+                result_str = json.dumps(result, indent=2)
+            else:
+                result_str = str(result)
+
+            # Split long results into chunks if needed
+            for chunk in split_into_chunks(result_str, 4000):
+                await update.message.reply_text(
+                    f"```json\n{chunk}\n```",
+                    parse_mode=constants.ParseMode.MARKDOWN
+                )
+
+        except Exception as e:
+            logging.error(f"Error executing MCP tool: {e}")
+            await update.message.reply_text(
+                f"Error executing tool: {str(e)}",
+                parse_mode=constants.ParseMode.MARKDOWN
+            )
 
     def run(self):
         """

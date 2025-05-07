@@ -46,7 +46,17 @@
         "answer_with_chatgpt":"Answer with ChatGPT",
         "ask_chatgpt":"Ask ChatGPT",
         "loading":"Loading...",
-        "function_unavailable_in_inline_mode": "This function is unavailable in inline mode"
+        "function_unavailable_in_inline_mode": "This function is unavailable in inline mode",
+        "mcp_tools_description": "List all available MCP tools",
+        "mcp_execute_description": "Execute an MCP tool with arguments",
+        "mcp_tools_header": "Available MCP Tools",
+        "mcp_tools_no_tools": "No MCP tools available",
+        "mcp_tools_error": "An error occurred while listing MCP tools",
+        "mcp_execute_usage": "Usage: /mcp_execute <server_name> <tool_name> <json_arguments>",
+        "mcp_execute_example": "Example: /mcp_execute sqlite query '{\"sql\": \"SELECT * FROM users\"}'",
+        "mcp_execute_invalid_json": "Invalid JSON arguments. Please provide valid JSON",
+        "mcp_execute_error": "Error executing tool: {error}",
+        "mcp_not_enabled": "MCP support is not enabled in this bot"
     },
     "ar": {
         "help_description":"عرض رسالة المساعدة",
@@ -95,7 +105,17 @@
         "answer_with_chatgpt":"الإجابة بواسطة ChatGPT",
         "ask_chatgpt":"سؤال ChatGPT",
         "loading":"قيد التحميل...",
-        "function_unavailable_in_inline_mode": "هذه الوظيفة غير متوفرة في الوضع المضمن"
+        "function_unavailable_in_inline_mode": "هذه الوظيفة غير متوفرة في الوضع المضمن",
+        "mcp_tools_description": "List all available MCP tools",
+        "mcp_execute_description": "Execute an MCP tool with arguments",
+        "mcp_tools_header": "Available MCP Tools",
+        "mcp_tools_no_tools": "No MCP tools available",
+        "mcp_tools_error": "An error occurred while listing MCP tools",
+        "mcp_execute_usage": "Usage: /mcp_execute <server_name> <tool_name> <json_arguments>",
+        "mcp_execute_example": "Example: /mcp_execute sqlite query '{\"sql\": \"SELECT * FROM users\"}'",
+        "mcp_execute_invalid_json": "Invalid JSON arguments. Please provide valid JSON",
+        "mcp_execute_error": "Error executing tool: {error}",
+        "mcp_not_enabled": "MCP support is not enabled in this bot"
     },
     "de": {
         "help_description":"Zeige die Hilfenachricht",
@@ -144,7 +164,17 @@
         "answer_with_chatgpt":"Antworte mit ChatGPT",
         "ask_chatgpt":"Frage ChatGPT",
         "loading":"Lade...",
-        "function_unavailable_in_inline_mode": "Diese Funktion ist im Inline-Modus nicht verfügbar"
+        "function_unavailable_in_inline_mode": "Diese Funktion ist im Inline-Modus nicht verfügbar",
+        "mcp_tools_description": "List all available MCP tools",
+        "mcp_execute_description": "Execute an MCP tool with arguments",
+        "mcp_tools_header": "Available MCP Tools",
+        "mcp_tools_no_tools": "No MCP tools available",
+        "mcp_tools_error": "An error occurred while listing MCP tools",
+        "mcp_execute_usage": "Usage: /mcp_execute <server_name> <tool_name> <json_arguments>",
+        "mcp_execute_example": "Example: /mcp_execute sqlite query '{\"sql\": \"SELECT * FROM users\"}'",
+        "mcp_execute_invalid_json": "Invalid JSON arguments. Please provide valid JSON",
+        "mcp_execute_error": "Error executing tool: {error}",
+        "mcp_not_enabled": "MCP support is not enabled in this bot"
     },
     "es": {
         "help_description":"Muestra el mensaje de ayuda",
@@ -193,7 +223,17 @@
         "answer_with_chatgpt":"Responder con ChatGPT",
         "ask_chatgpt":"Preguntar a ChatGPT",
         "loading":"Cargando...",
-        "function_unavailable_in_inline_mode": "Esta función no está disponible en el modo inline"
+        "function_unavailable_in_inline_mode": "Esta función no está disponible en el modo inline",
+        "mcp_tools_description": "List all available MCP tools",
+        "mcp_execute_description": "Execute an MCP tool with arguments",
+        "mcp_tools_header": "Available MCP Tools",
+        "mcp_tools_no_tools": "No MCP tools available",
+        "mcp_tools_error": "An error occurred while listing MCP tools",
+        "mcp_execute_usage": "Usage: /mcp_execute <server_name> <tool_name> <json_arguments>",
+        "mcp_execute_example": "Example: /mcp_execute sqlite query '{\"sql\": \"SELECT * FROM users\"}'",
+        "mcp_execute_invalid_json": "Invalid JSON arguments. Please provide valid JSON",
+        "mcp_execute_error": "Error executing tool: {error}",
+        "mcp_not_enabled": "MCP support is not enabled in this bot"
     },
     "fa": {
         "help_description":"نمایش پیغام راهنما",
@@ -242,7 +282,17 @@
         "answer_with_chatgpt":"با ChatGPT پاسخ دهید",
         "ask_chatgpt":"از ChatGPT بپرسید",
         "loading":"در حال بارگذاری...",
-        "function_unavailable_in_inline_mode": "این عملکرد در حالت آنلاین در دسترس نیست"
+        "function_unavailable_in_inline_mode": "این عملکرد در حالت آنلاین در دسترس نیست",
+        "mcp_tools_description": "List all available MCP tools",
+        "mcp_execute_description": "Execute an MCP tool with arguments",
+        "mcp_tools_header": "Available MCP Tools",
+        "mcp_tools_no_tools": "No MCP tools available",
+        "mcp_tools_error": "An error occurred while listing MCP tools",
+        "mcp_execute_usage": "Usage: /mcp_execute <server_name> <tool_name> <json_arguments>",
+        "mcp_execute_example": "Example: /mcp_execute sqlite query '{\"sql\": \"SELECT * FROM users\"}'",
+        "mcp_execute_invalid_json": "Invalid JSON arguments. Please provide valid JSON",
+        "mcp_execute_error": "Error executing tool: {error}",
+        "mcp_not_enabled": "MCP support is not enabled in this bot"
     },
     "fi": {
         "help_description":"Näytä ohjeet",
@@ -291,7 +341,17 @@
         "answer_with_chatgpt":"Vastaa ChatGPT:n avulla",
         "ask_chatgpt":"Kysy ChatGPT:ltä",
         "loading":"Lataa...",
-        "function_unavailable_in_inline_mode": "Tämä toiminto ei ole käytettävissä sisäisessä tilassa"
+        "function_unavailable_in_inline_mode": "Tämä toiminto ei ole käytettävissä sisäisessä tilassa",
+        "mcp_tools_description": "List all available MCP tools",
+        "mcp_execute_description": "Execute an MCP tool with arguments",
+        "mcp_tools_header": "Available MCP Tools",
+        "mcp_tools_no_tools": "No MCP tools available",
+        "mcp_tools_error": "An error occurred while listing MCP tools",
+        "mcp_execute_usage": "Usage: /mcp_execute <server_name> <tool_name> <json_arguments>",
+        "mcp_execute_example": "Example: /mcp_execute sqlite query '{\"sql\": \"SELECT * FROM users\"}'",
+        "mcp_execute_invalid_json": "Invalid JSON arguments. Please provide valid JSON",
+        "mcp_execute_error": "Error executing tool: {error}",
+        "mcp_not_enabled": "MCP support is not enabled in this bot"
     },
     "he": {
         "help_description": "הצג הודעת עזרה",
@@ -340,7 +400,17 @@
         "answer_with_chatgpt": "ענה באמצעות ChatGPT",
         "ask_chatgpt": "שאל את ChatGPT",
         "loading": "טוען...",
-        "function_unavailable_in_inline_mode": "הפונקציה לא זמינה במצב inline"
+        "function_unavailable_in_inline_mode": "הפונקציה לא זמינה במצב inline",
+        "mcp_tools_description": "List all available MCP tools",
+        "mcp_execute_description": "Execute an MCP tool with arguments",
+        "mcp_tools_header": "Available MCP Tools",
+        "mcp_tools_no_tools": "No MCP tools available",
+        "mcp_tools_error": "An error occurred while listing MCP tools",
+        "mcp_execute_usage": "Usage: /mcp_execute <server_name> <tool_name> <json_arguments>",
+        "mcp_execute_example": "Example: /mcp_execute sqlite query '{\"sql\": \"SELECT * FROM users\"}'",
+        "mcp_execute_invalid_json": "Invalid JSON arguments. Please provide valid JSON",
+        "mcp_execute_error": "Error executing tool: {error}",
+        "mcp_not_enabled": "MCP support is not enabled in this bot"
     },
     "id": {
         "help_description": "Menampilkan pesan bantuan",
@@ -389,7 +459,17 @@
         "answer_with_chatgpt": "Jawaban dengan ChatGPT",
         "ask_chatgpt": "Tanya ChatGPT",
         "loading": "Sedang memuat...",
-        "function_unavailable_in_inline_mode": "Fungsi ini tidak tersedia dalam mode inline"
+        "function_unavailable_in_inline_mode": "Fungsi ini tidak tersedia dalam mode inline",
+        "mcp_tools_description": "List all available MCP tools",
+        "mcp_execute_description": "Execute an MCP tool with arguments",
+        "mcp_tools_header": "Available MCP Tools",
+        "mcp_tools_no_tools": "No MCP tools available",
+        "mcp_tools_error": "An error occurred while listing MCP tools",
+        "mcp_execute_usage": "Usage: /mcp_execute <server_name> <tool_name> <json_arguments>",
+        "mcp_execute_example": "Example: /mcp_execute sqlite query '{\"sql\": \"SELECT * FROM users\"}'",
+        "mcp_execute_invalid_json": "Invalid JSON arguments. Please provide valid JSON",
+        "mcp_execute_error": "Error executing tool: {error}",
+        "mcp_not_enabled": "MCP support is not enabled in this bot"
     },
     "it": {
         "help_description":"Mostra il messaggio di aiuto",
@@ -438,7 +518,17 @@
         "answer_with_chatgpt":"Rispondi con ChatGPT",
         "ask_chatgpt":"Chiedi a ChatGPT",
         "loading":"Carico...",
-        "function_unavailable_in_inline_mode": "Questa funzione non è disponibile in modalità inline"
+        "function_unavailable_in_inline_mode": "Questa funzione non è disponibile in modalità inline",
+        "mcp_tools_description": "List all available MCP tools",
+        "mcp_execute_description": "Execute an MCP tool with arguments",
+        "mcp_tools_header": "Available MCP Tools",
+        "mcp_tools_no_tools": "No MCP tools available",
+        "mcp_tools_error": "An error occurred while listing MCP tools",
+        "mcp_execute_usage": "Usage: /mcp_execute <server_name> <tool_name> <json_arguments>",
+        "mcp_execute_example": "Example: /mcp_execute sqlite query '{\"sql\": \"SELECT * FROM users\"}'",
+        "mcp_execute_invalid_json": "Invalid JSON arguments. Please provide valid JSON",
+        "mcp_execute_error": "Error executing tool: {error}",
+        "mcp_not_enabled": "MCP support is not enabled in this bot"
     },
     "ms": {
         "help_description":"Lihat Mesej Bantuan",
@@ -487,7 +577,17 @@
         "answer_with_chatgpt":"Jawab dengan ChatGPT",
         "ask_chatgpt":"Tanya ChatGPT",
         "loading":"Memuatkan...",
-        "function_unavailable_in_inline_mode": "Fungsi ini tidak tersedia dalam mod sebaris"
+        "function_unavailable_in_inline_mode": "Fungsi ini tidak tersedia dalam mod sebaris",
+        "mcp_tools_description": "List all available MCP tools",
+        "mcp_execute_description": "Execute an MCP tool with arguments",
+        "mcp_tools_header": "Available MCP Tools",
+        "mcp_tools_no_tools": "No MCP tools available",
+        "mcp_tools_error": "An error occurred while listing MCP tools",
+        "mcp_execute_usage": "Usage: /mcp_execute <server_name> <tool_name> <json_arguments>",
+        "mcp_execute_example": "Example: /mcp_execute sqlite query '{\"sql\": \"SELECT * FROM users\"}'",
+        "mcp_execute_invalid_json": "Invalid JSON arguments. Please provide valid JSON",
+        "mcp_execute_error": "Error executing tool: {error}",
+        "mcp_not_enabled": "MCP support is not enabled in this bot"
     },
     "nl": {
         "help_description":"Toon uitleg",
@@ -536,7 +636,17 @@
         "answer_with_chatgpt":"Antwoord met ChatGPT",
         "ask_chatgpt":"Vraag ChatGPT",
         "loading":"Laden...",
-        "function_unavailable_in_inline_mode": "Deze functie is niet beschikbaar in de inline modus"
+        "function_unavailable_in_inline_mode": "Deze functie is niet beschikbaar in de inline modus",
+        "mcp_tools_description": "List all available MCP tools",
+        "mcp_execute_description": "Execute an MCP tool with arguments",
+        "mcp_tools_header": "Available MCP Tools",
+        "mcp_tools_no_tools": "No MCP tools available",
+        "mcp_tools_error": "An error occurred while listing MCP tools",
+        "mcp_execute_usage": "Usage: /mcp_execute <server_name> <tool_name> <json_arguments>",
+        "mcp_execute_example": "Example: /mcp_execute sqlite query '{\"sql\": \"SELECT * FROM users\"}'",
+        "mcp_execute_invalid_json": "Invalid JSON arguments. Please provide valid JSON",
+        "mcp_execute_error": "Error executing tool: {error}",
+        "mcp_not_enabled": "MCP support is not enabled in this bot"
     },
     "pl": {
         "help_description": "Pokaż wiadomości pomocnicze",
@@ -585,7 +695,17 @@
         "answer_with_chatgpt": "Odpowiedz z ChatGPT",
         "ask_chatgpt": "Zapytaj ChatGPT",
         "loading": "Ładowanie...",
-        "function_unavailable_in_inline_mode": "Ta funkcja jest niedostępna w trybie inline"
+        "function_unavailable_in_inline_mode": "Ta funkcja jest niedostępna w trybie inline",
+        "mcp_tools_description": "List all available MCP tools",
+        "mcp_execute_description": "Execute an MCP tool with arguments",
+        "mcp_tools_header": "Available MCP Tools",
+        "mcp_tools_no_tools": "No MCP tools available",
+        "mcp_tools_error": "An error occurred while listing MCP tools",
+        "mcp_execute_usage": "Usage: /mcp_execute <server_name> <tool_name> <json_arguments>",
+        "mcp_execute_example": "Example: /mcp_execute sqlite query '{\"sql\": \"SELECT * FROM users\"}'",
+        "mcp_execute_invalid_json": "Invalid JSON arguments. Please provide valid JSON",
+        "mcp_execute_error": "Error executing tool: {error}",
+        "mcp_not_enabled": "MCP support is not enabled in this bot"
     },
     "pt-br": {
         "help_description": "Mostra a mensagem de ajuda",
@@ -634,7 +754,17 @@
         "answer_with_chatgpt": "Responder com ChatGPT",
         "ask_chatgpt": "Perguntar ao ChatGPT",
         "loading": "Carregando...",
-        "function_unavailable_in_inline_mode": "Esta função não está disponível no modo inline"
+        "function_unavailable_in_inline_mode": "Esta função não está disponível no modo inline",
+        "mcp_tools_description": "List all available MCP tools",
+        "mcp_execute_description": "Execute an MCP tool with arguments",
+        "mcp_tools_header": "Available MCP Tools",
+        "mcp_tools_no_tools": "No MCP tools available",
+        "mcp_tools_error": "An error occurred while listing MCP tools",
+        "mcp_execute_usage": "Usage: /mcp_execute <server_name> <tool_name> <json_arguments>",
+        "mcp_execute_example": "Example: /mcp_execute sqlite query '{\"sql\": \"SELECT * FROM users\"}'",
+        "mcp_execute_invalid_json": "Invalid JSON arguments. Please provide valid JSON",
+        "mcp_execute_error": "Error executing tool: {error}",
+        "mcp_not_enabled": "MCP support is not enabled in this bot"
     },
     "ru": {
         "help_description":"Показать справочное сообщение",
@@ -683,7 +813,17 @@
         "answer_with_chatgpt":"Ответить с помощью ChatGPT",
         "ask_chatgpt":"Спросить ChatGPT",
         "loading":"Загрузка...",
-        "function_unavailable_in_inline_mode": "Эта функция недоступна в режиме inline"
+        "function_unavailable_in_inline_mode": "Эта функция недоступна в режиме inline",
+        "mcp_tools_description": "List all available MCP tools",
+        "mcp_execute_description": "Execute an MCP tool with arguments",
+        "mcp_tools_header": "Available MCP Tools",
+        "mcp_tools_no_tools": "No MCP tools available",
+        "mcp_tools_error": "An error occurred while listing MCP tools",
+        "mcp_execute_usage": "Usage: /mcp_execute <server_name> <tool_name> <json_arguments>",
+        "mcp_execute_example": "Example: /mcp_execute sqlite query '{\"sql\": \"SELECT * FROM users\"}'",
+        "mcp_execute_invalid_json": "Invalid JSON arguments. Please provide valid JSON",
+        "mcp_execute_error": "Error executing tool: {error}",
+        "mcp_not_enabled": "MCP support is not enabled in this bot"
     },
     "tr": {
         "help_description":"Yardım mesajını göster",
@@ -732,7 +872,17 @@
         "answer_with_chatgpt":"ChatGPT ile cevapla",
         "ask_chatgpt":"ChatGPT'ye sor",
         "loading":"Yükleniyor...",
-        "function_unavailable_in_inline_mode": "Bu işlev inline modda kullanılamaz"
+        "function_unavailable_in_inline_mode": "Bu işlev inline modda kullanılamaz",
+        "mcp_tools_description": "List all available MCP tools",
+        "mcp_execute_description": "Execute an MCP tool with arguments",
+        "mcp_tools_header": "Available MCP Tools",
+        "mcp_tools_no_tools": "No MCP tools available",
+        "mcp_tools_error": "An error occurred while listing MCP tools",
+        "mcp_execute_usage": "Usage: /mcp_execute <server_name> <tool_name> <json_arguments>",
+        "mcp_execute_example": "Example: /mcp_execute sqlite query '{\"sql\": \"SELECT * FROM users\"}'",
+        "mcp_execute_invalid_json": "Invalid JSON arguments. Please provide valid JSON",
+        "mcp_execute_error": "Error executing tool: {error}",
+        "mcp_not_enabled": "MCP support is not enabled in this bot"
     },
     "uk": {
         "help_description":"Показати повідомлення допомоги",
@@ -781,7 +931,17 @@
         "answer_with_chatgpt":"Відповідь за допомогою ChatGPT",
         "ask_chatgpt":"Запитати ChatGPT",
         "loading":"Завантаження...",
-        "function_unavailable_in_inline_mode": "Ця функція недоступна в режимі Inline"
+        "function_unavailable_in_inline_mode": "Ця функція недоступна в режимі Inline",
+        "mcp_tools_description": "List all available MCP tools",
+        "mcp_execute_description": "Execute an MCP tool with arguments",
+        "mcp_tools_header": "Available MCP Tools",
+        "mcp_tools_no_tools": "No MCP tools available",
+        "mcp_tools_error": "An error occurred while listing MCP tools",
+        "mcp_execute_usage": "Usage: /mcp_execute <server_name> <tool_name> <json_arguments>",
+        "mcp_execute_example": "Example: /mcp_execute sqlite query '{\"sql\": \"SELECT * FROM users\"}'",
+        "mcp_execute_invalid_json": "Invalid JSON arguments. Please provide valid JSON",
+        "mcp_execute_error": "Error executing tool: {error}",
+        "mcp_not_enabled": "MCP support is not enabled in this bot"
     },
     "uz": {
         "help_description": "Yordam xabarini ko'rsatish",
@@ -830,7 +990,17 @@
         "answer_with_chatgpt": "ChatGPT bilan javob berish",
         "ask_chatgpt": "ChatGPTdan so'rash",
         "loading": "Yuklanmoqda...",
-        "function_unavailable_in_inline_mode": "Bu funksiya inline rejimida mavjud emas"
+        "function_unavailable_in_inline_mode": "Bu funksiya inline rejimida mavjud emas",
+        "mcp_tools_description": "List all available MCP tools",
+        "mcp_execute_description": "Execute an MCP tool with arguments",
+        "mcp_tools_header": "Available MCP Tools",
+        "mcp_tools_no_tools": "No MCP tools available",
+        "mcp_tools_error": "An error occurred while listing MCP tools",
+        "mcp_execute_usage": "Usage: /mcp_execute <server_name> <tool_name> <json_arguments>",
+        "mcp_execute_example": "Example: /mcp_execute sqlite query '{\"sql\": \"SELECT * FROM users\"}'",
+        "mcp_execute_invalid_json": "Invalid JSON arguments. Please provide valid JSON",
+        "mcp_execute_error": "Error executing tool: {error}",
+        "mcp_not_enabled": "MCP support is not enabled in this bot"
     },
     "vi": {
         "help_description":"Hiển thị trợ giúp",
@@ -879,7 +1049,17 @@
         "answer_with_chatgpt":"Trả lời với ChatGPT",
         "ask_chatgpt":"Hỏi ChatGPT",
         "loading":"Đang tải...",
-        "function_unavailable_in_inline_mode": "Chức năng này không khả dụng trong chế độ nội tuyến"
+        "function_unavailable_in_inline_mode": "Chức năng này không khả dụng trong chế độ nội tuyến",
+        "mcp_tools_description": "List all available MCP tools",
+        "mcp_execute_description": "Execute an MCP tool with arguments",
+        "mcp_tools_header": "Available MCP Tools",
+        "mcp_tools_no_tools": "No MCP tools available",
+        "mcp_tools_error": "An error occurred while listing MCP tools",
+        "mcp_execute_usage": "Usage: /mcp_execute <server_name> <tool_name> <json_arguments>",
+        "mcp_execute_example": "Example: /mcp_execute sqlite query '{\"sql\": \"SELECT * FROM users\"}'",
+        "mcp_execute_invalid_json": "Invalid JSON arguments. Please provide valid JSON",
+        "mcp_execute_error": "Error executing tool: {error}",
+        "mcp_not_enabled": "MCP support is not enabled in this bot"
     },
     "zh-cn": {
         "help_description":"显示帮助信息",
@@ -928,7 +1108,17 @@
         "answer_with_chatgpt":"使用ChatGPT回答",
         "ask_chatgpt":"询问ChatGPT",
         "loading":"载入中...",
-        "function_unavailable_in_inline_mode": "此功能在内联模式下不可用"
+        "function_unavailable_in_inline_mode": "此功能在内联模式下不可用",
+        "mcp_tools_description": "List all available MCP tools",
+        "mcp_execute_description": "Execute an MCP tool with arguments",
+        "mcp_tools_header": "Available MCP Tools",
+        "mcp_tools_no_tools": "No MCP tools available",
+        "mcp_tools_error": "An error occurred while listing MCP tools",
+        "mcp_execute_usage": "Usage: /mcp_execute <server_name> <tool_name> <json_arguments>",
+        "mcp_execute_example": "Example: /mcp_execute sqlite query '{\"sql\": \"SELECT * FROM users\"}'",
+        "mcp_execute_invalid_json": "Invalid JSON arguments. Please provide valid JSON",
+        "mcp_execute_error": "Error executing tool: {error}",
+        "mcp_not_enabled": "MCP support is not enabled in this bot"
     },
     "zh-tw": {
         "help_description":"顯示幫助訊息",
@@ -977,6 +1167,16 @@
         "answer_with_chatgpt":"使用 ChatGPT 回答",
         "ask_chatgpt":"詢問 ChatGPT",
         "loading":"載入中...",
-        "function_unavailable_in_inline_mode": "此功能在內嵌模式下不可用"
+        "function_unavailable_in_inline_mode": "此功能在內嵌模式下不可用",
+        "mcp_tools_description": "List all available MCP tools",
+        "mcp_execute_description": "Execute an MCP tool with arguments",
+        "mcp_tools_header": "Available MCP Tools",
+        "mcp_tools_no_tools": "No MCP tools available",
+        "mcp_tools_error": "An error occurred while listing MCP tools",
+        "mcp_execute_usage": "Usage: /mcp_execute <server_name> <tool_name> <json_arguments>",
+        "mcp_execute_example": "Example: /mcp_execute sqlite query '{\"sql\": \"SELECT * FROM users\"}'",
+        "mcp_execute_invalid_json": "Invalid JSON arguments. Please provide valid JSON",
+        "mcp_execute_error": "Error executing tool: {error}",
+        "mcp_not_enabled": "MCP support is not enabled in this bot"
     }
 }

@@ -55,22 +55,18 @@ with open(translations_file_path, 'r', encoding='utf-8') as f:
     translations = json.load(f)
 
 
-def localized_text(key, bot_language):
+def localized_text(key: str, bot_language: str) -> str:
     """
-    Return translated text for a key in specified bot_language.
-    Keys and translations can be found in the translations.json.
+    Return localized text for a given key.
     """
     try:
         return translations[bot_language][key]
     except KeyError:
-        logging.warning(f"No translation available for bot_language code '{bot_language}' and key '{key}'")
+        logging.warning(f"No localized string for key '{key}' in language '{bot_language}'")
         # Fallback to English if the translation is not available
-        if key in translations['en']:
-            return translations['en'][key]
-        else:
-            logging.warning(f"No english definition found for key '{key}' in translations.json")
-            # return key as text
-            return key
+        if bot_language != 'en':
+            return translations['en'].get(key, key)
+        return key
 
 
 class OpenAIHelper:

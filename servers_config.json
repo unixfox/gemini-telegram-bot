@@ -1,0 +1,10 @@
+{
+  "mcpServers": {
+    "synchrobus": {
+      "command": "node",
+      "args": [
+        "/var/tmp/synchro-bus-mcp-server/tempo-mcp-server/dist/index.js"
+      ]
+    }
+  }
+} 
